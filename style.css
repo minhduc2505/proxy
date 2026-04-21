@@ -1,0 +1,305 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #000;
+  background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #e0e0e0; /* FIX: chữ sáng hơn */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,255,255,0.05), transparent);
+  animation: moveBg 20s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveBg {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-200px, -200px);
+  }
+}
+
+
+/* HEADER */
+header {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #0f2027, #000);
+  text-align: center;
+  transition: 0.5s;
+  padding: 20px;
+}
+
+header.shrink {
+  height: 80px;
+}
+
+/* FIX: fallback cho máy không support gradient text */
+header h1 {
+  font-size: 70px;
+  color: cyan; 
+}
+
+@supports (-webkit-background-clip: text) {
+  header h1 {
+    background: linear-gradient(90deg, cyan, purple);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+header p {
+  color: #ccc;
+  margin-top: 10px;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(17,17,17,0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); /* FIX warning */
+  padding: 12px;
+  text-align: center;
+  opacity: 0;
+  transition: 0.5s;
+  z-index: 1000;
+}
+
+nav.show {
+  opacity: 1;
+}
+
+nav a {
+  color: #e0e0e0;
+  margin: 0 15px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: cyan;
+}
+
+nav a.active {
+  color: cyan;
+  border-bottom: 2px solid cyan;
+}
+
+
+/* SECTIONS */
+section {
+  padding: 100px 20px;
+  max-width: 900px;
+  margin: auto;
+  line-height: 1.7;
+  font-size: 18px;
+  border-bottom: 1px solid #222;
+  scroll-margin-top: 80px; /* FIX navbar che nội dung */
+}
+
+/* TITLE */
+h2 {
+  color: cyan;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px cyan;
+}
+
+h2:hover {
+  text-shadow: 0 0 20px cyan;
+}
+
+
+/* TEXT */
+section p {
+  margin-top: 10px;
+}
+
+section ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: linear-gradient(45deg, cyan, purple);
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px cyan;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #111;
+  color: #aaa;
+}
+
+/* SCROLL EFFECT */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 0.8s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  border: 1px solid #444;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background: #111;
+  color: cyan;
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0,255,255,0.2), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(80px) scale(0.95);
+  transition: all 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, cyan, purple);
+  width: 0%;
+  z-index: 2000;
+}
+
+
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 40px 0;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: cyan;
+  transition: 1s;
+}
+
+.timeline.active::before {
+  width: 100%;
+}
+
+.node {
+  background: #111;
+  padding: 15px 25px;
+  border-radius: 20px;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: 0.5s;
+}
+
+.timeline.active .node {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#globe {
+  width: 100%;
+  height: 400px;
+  display: block;
+  margin-top: 30px;
+}
+
+.globe-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+}
+
+/* TEXT OVERLAY */
+.overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: cyan;
+  font-family: monospace;
+  font-size: 14px;
+  opacity: 0.8;
+  text-shadow: 0 0 10px cyan;
+}
+
+/* GLOW DOT */
+.glow {
+  box-shadow: 0 0 10px cyan;
+}
+
+footer .logo {
+  width: 120px;
+  margin-top: 15px;
+  opacity: 0.8;
+  transition: 0.3s;
+}
+
+footer .logo:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
