@@ -143,6 +143,16 @@ let angle = 0;
 let glowPhase = 0;
 let running = true;
 
+let pulses = [];
+
+setInterval(() => {
+  pulses.push({
+    start: Math.floor(Math.random() * dots.length),
+    end: Math.floor(Math.random() * dots.length),
+    progress: 0
+  });
+}, 800);
+
 // ===== CREATE DOTS =====
 for (let i = 0; i < numDots; i++) {
   const theta = Math.random() * Math.PI;
@@ -211,27 +221,51 @@ function draw() {
       ctx.fill();
     });
 
-    // ===== NETWORK LINES =====
-    for (let i = 0; i < projected.length; i++) {
-      for (let j = i + 1; j < projected.length; j++) {
+// ===== NETWORK LINES =====
+for (let i = 0; i < projected.length; i++) {
+  for (let j = i + 1; j < projected.length; j++) {
 
-        const dx = projected[i].x - projected[j].x;
-        const dy = projected[i].y - projected[j].y;
-        const dist = Math.sqrt(dx*dx + dy*dy);
+    const dx = projected[i].x - projected[j].x;
+    const dy = projected[i].y - projected[j].y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
 
-        if (dist < 50) {
-          ctx.strokeStyle = "rgba(0,255,255,0.05)";
-          ctx.beginPath();
-          ctx.moveTo(projected[i].x, projected[i].y);
-          ctx.lineTo(projected[j].x, projected[j].y);
-          ctx.stroke();
-        }
-      }
+    if (dist < 50) {
+      ctx.strokeStyle = "rgba(0,255,255,0.05)";
+      ctx.beginPath();
+      ctx.moveTo(projected[i].x, projected[i].y);
+      ctx.lineTo(projected[j].x, projected[j].y);
+      ctx.stroke();
     }
   }
+}
+
+// ===== DATA FLOW =====
+pulses.forEach(p => {
+  p.progress += 0.02;
+
+  if (p.progress >= 1) return;
+
+  const a = projected[p.start];
+  const b = projected[p.end];
+
+  if (!a || !b) return;
+
+  const x = a.x + (b.x - a.x) * p.progress;
+  const y = a.y + (b.y - a.y) * p.progress;
+
+  ctx.beginPath();
+  ctx.arc(x, y, 3, 0, Math.PI * 2);
+  ctx.fillStyle = "cyan";
+  ctx.fill();
+});
+
+// xoá pulse cũ
+pulses = pulses.filter(p => p.progress < 1);
+
+  } 
 
   requestAnimationFrame(draw);
-}
+} 
 
 draw();
 });
